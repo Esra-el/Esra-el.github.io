@@ -611,13 +611,12 @@
           <img src="projects/mobilenetv2-pgd.jpg" alt="Six CIFAR-10 images (frog, horse, truck, bird, automobile, truck), the amplified PGD perturbation for each, and the adversarial versions, which look unchanged but are misclassified as deer, deer, automobile, deer, bird and automobile" loading="lazy">
         </a>
         <div class="featured-body">
-          <div class="award mono">group project · University of Florence · Dec 2026</div>
           <h3>Adversarial Robustness of CNNs: 91.4% accurate, and fooled by changes too small to see.</h3>
           <p>
-            We studied how robust pre-trained convolutional neural networks are to adversarial attacks on CIFAR-10; my group worked on <strong>MobileNetV2</strong>. We fine-tuned an ImageNet-pretrained MobileNetV2 with transfer learning (ten one-change experiments, best was unfreezing the last 60 layers) to <strong>91.4% test accuracy</strong>, then attacked it. A white-box <strong>PGD</strong> attack that changes each pixel by just 1/255 dropped accuracy to 16.5%, and to 0% at 8/255. A black-box <strong>Square</strong> attack that never sees the model's weights reached 0.5% with 1,000 queries, while random noise of the same size did almost nothing (92.5%).
+            A study of how robust pre-trained convolutional neural networks are to adversarial attacks on CIFAR-10, working on <strong>MobileNetV2</strong>. We fine-tuned an ImageNet-pretrained MobileNetV2 with transfer learning (ten one-change experiments, best was unfreezing the last 60 layers) to <strong>91.4% test accuracy</strong>, then attacked it. A white-box <strong>PGD</strong> attack that changes each pixel by just 1/255 dropped accuracy to 16.5%, and to 0% at 8/255. A black-box <strong>Square</strong> attack that never sees the model's weights reached 0.5% with 1,000 queries, while random noise of the same size did almost nothing (92.5%).
           </p>
           <p>
-            My part was the attack analysis: why direction matters more than amount, how attacks get stronger with more steps or queries, and how the attacked images fall into the same class pairs the model already confuses (cat→dog, car→truck, ship→airplane, deer→horse).
+            I focused on the attack analysis: why direction matters more than amount, how attacks get stronger with more steps or queries, and how the attacked images fall into the same class pairs the model already confuses (cat→dog, car→truck, ship→airplane, deer→horse).
           </p>
           <div class="featured-tags">
             <span class="tag">Python</span>

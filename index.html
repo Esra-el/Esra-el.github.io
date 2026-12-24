@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Esra Elareibi · Software Engineer & Artist</title>
-<meta name="description" content="Esra Elareibi, final-year Computer Science student and software engineer in Florence. Founder of Bernici Tech. Oil painter.">
+<title>Esra Elareibi · Full-Stack Software Engineer & Artist</title>
+<meta name="description" content="Esra Elareibi, full-stack software engineer and final-year Computer Science student in Florence, working across backend, web and applied AI. Third place at NASA Space Apps Rome 2026. Founder of Bernici Tech. Oil painter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -131,6 +131,20 @@
       transform: translateY(0) rotate(0deg);
     }
   }
+  .hero-text .role {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    color: var(--muted);
+    margin: -8px 0 22px 0;
+    letter-spacing: 0.2px;
+  }
+  .hero-text .role .cursor {
+    display: inline-block; width: 8px; height: 1.05em;
+    background: var(--text-soft); vertical-align: -2px; margin-left: 4px;
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hero-text .role .cursor { animation: none; } }
   .hero-text p {
     margin: 0 0 32px 0;
     color: var(--text-soft);
@@ -263,6 +277,15 @@
   }
   .featured-body { padding: 24px 28px; }
   .featured-body h3 { margin: 0 0 8px 0; font-size: 20px; font-weight: 600; }
+  .award {
+    display: inline-block;
+    font-size: 11px; letter-spacing: 0.6px;
+    color: var(--text);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 4px 11px;
+    margin-bottom: 12px;
+  }
   .featured-body p { margin: 0 0 14px 0; color: var(--text-soft); }
   .featured-tags { display: flex; gap: 8px; flex-wrap: wrap; }
   .tag {
@@ -315,32 +338,66 @@
   }
   .art-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
-    justify-content: center;
-    gap: 36px;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: start;
+    gap: 28px;
   }
   .art-piece {
     position: relative;
+    display: block; width: 100%;
+    padding: 0; border: 0; margin: 0;
     overflow: hidden;
     background: #000;
     border-radius: 6px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    cursor: zoom-in;
     transition: transform .4s ease, box-shadow .4s ease;
   }
-  .art-piece:hover { transform: scale(1.015); box-shadow: 0 18px 60px rgba(0,0,0,0.7); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .art-piece:hover { transform: translateY(-4px); box-shadow: 0 18px 60px rgba(0,0,0,0.7); }
+  }
+  @media (prefers-reduced-motion: reduce) { .art-piece { transition: none; } }
+  .art-piece:focus-visible { outline: 1.5px solid var(--text); outline-offset: 4px; }
   .art-piece img {
     width: 100%; height: auto;
     display: block;
   }
   .art-caption {
-    padding: 14px 4px 0;
+    padding: 14px 2px 0;
     font-family: "JetBrains Mono", monospace;
     font-size: 12px;
     color: var(--muted);
     letter-spacing: 0.4px;
-    display: flex; justify-content: space-between;
+    line-height: 1.5;
   }
-  .art-caption .title { color: var(--text); font-weight: 500; }
+  .art-caption .idx { color: var(--muted); margin-right: 6px; }
+  .art-caption .title { color: var(--text); font-weight: 500; display: block; }
+  .art-caption .medium { display: block; margin-top: 2px; }
+
+  /* Lightbox: native <dialog> gives Esc-to-close and focus handling for free */
+  dialog.lightbox {
+    border: 0; padding: 0; background: transparent;
+    max-width: 92vw; max-height: 92vh;
+    color: var(--text);
+  }
+  dialog.lightbox::backdrop { background: rgba(5, 5, 5, 0.92); backdrop-filter: blur(4px); }
+  dialog.lightbox img {
+    display: block;
+    max-width: 92vw; max-height: 84vh;
+    width: auto; height: auto;
+    border-radius: 4px;
+  }
+  dialog.lightbox .lb-cap {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px; color: var(--muted);
+    padding-top: 12px;
+    display: flex; justify-content: space-between; gap: 16px;
+  }
+  dialog.lightbox .lb-cap b { color: var(--text); font-weight: 500; }
+  dialog.lightbox button {
+    background: none; border: 0; color: var(--text-soft);
+    font: inherit; cursor: pointer; padding: 0;
+  }
 
   /* ── Skills ─────────────────────────────────────────────────── */
   .skills {
@@ -400,8 +457,7 @@
     .about-grid { grid-template-columns: 1fr; gap: 36px; }
     .about-photo { width: 100%; max-width: 320px; height: 429px; margin: 0 auto; }
     .cards { grid-template-columns: 1fr; }
-    .art-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; gap: 22px; }
-    .art-piece img { display: block; }
+    .art-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
     .contact-grid { grid-template-columns: 1fr; }
     .skills { grid-template-columns: 1fr; gap: 4px; }
     section { padding: 60px 0; }
@@ -443,8 +499,9 @@
       </div>
       <div class="hero-text">
         <h1 id="glitch-h1">hi, <span class="you" id="glitch-name">esra</span> here.</h1>
+        <div class="role">// full-stack software engineer · ai &amp; data<span class="cursor" aria-hidden="true"></span></div>
         <p>
-          Final-year Computer Science student at the University of Florence, student at <strong>42 Firenze</strong>, a 2026 software-engineering intern at <strong>Chequo</strong>, and founder of <strong>Bernici Tech</strong>. I want to build the digital commerce behind fashion. I ship production code by day, and paint with oils at night. Occasionally both happen at the same time.
+          Final-year Computer Science student at the University of Florence and <strong>42 Firenze</strong>. I build end-to-end: databases, REST APIs, web frontends, and LLM-powered features on top. <strong>Third place at NASA Space Apps Rome 2026</strong>, 2026 software-engineering intern at <strong>Chequo</strong>, and founder of <strong>Bernici Tech</strong>. I ship code by day and paint with oils at night.
         </p>
         <a href="mailto:esra.elareibi@yahoo.com?subject=Hi%20Esra" class="cta">✉&nbsp; Say hi!</a>
       </div>
@@ -461,14 +518,17 @@
           <p>
             I love building end-to-end: specs, reviews, testing, and the merges that bring other people's work into mine. That's how I shipped at Chequo, and how I build my own products at <strong>Bernici Tech</strong>, where I'm most drawn to fashion and retail commerce. I built a personal shopping platform for ordering European brands that aren't sold locally &mdash; automated catalog imports, a pricing engine, and a secure 2FA admin back-office. I'm experienced in AI-assisted development, building real products with tools like Claude Code, and just as comfortable working without them.
           </p>
+          <p>
+            On the AI side, I build LLM features (Gemini API, prompt engineering) and train and evaluate machine-learning models in Python: anomaly detection with scikit-learn, and CNN robustness under adversarial attacks with TensorFlow.
+          </p>
           <p>Here are some technologies I've been working with:</p>
           <div class="tech-list">
-            <span>TypeScript</span><span>Java</span>
+            <span>TypeScript</span><span>Python</span>
+            <span>Next.js / React</span><span>FastAPI</span>
             <span>NestJS</span><span>Spring Boot</span>
-            <span>React Native</span><span>Next.js</span>
             <span>Prisma</span><span>PostgreSQL</span>
-            <span>C</span><span>MySQL</span>
-            <span>Python</span><span>SQL</span>
+            <span>React Native</span><span>MySQL</span>
+            <span>scikit-learn</span><span>TensorFlow</span>
           </div>
           <p>
             Outside of code, I paint, mostly portraits and studies in oil. I sketch UI in Figma and read more about computer architecture than I probably need to.
@@ -491,14 +551,15 @@
           <li>Brought the staff app to Apple devices for the first time: set up the project's first iOS build pipeline (Expo prebuild + CocoaPods + native plugin patches) for an app that had only ever shipped on Android.</li>
           <li>When the team upgraded its core frameworks all at once (React 18 → 19, Next.js 14 → 16, Expo SDK 52 → 54), resolved the merge conflicts between features so everyone's work landed cleanly.</li>
           <li>Tested the new guest reservation widget, the form guests use to book a table online, across eight production scenarios and wrote a prioritized defect report with UI proposals for the lead engineer.</li>
+          <li>Supported the Italian launch on the commercial side: go-to-market plan, reseller outreach campaign, and ad creative briefs produced with generative AI tools.</li>
         </ul>
       </div>
 
       <div class="exp" style="margin-top:48px">
         <h3>Founder &amp; Product Engineer <span class="at">@ <a href="https://esra-el.github.io/bernici-tech/" style="color:var(--text);border-bottom:1px solid var(--text);padding-bottom:1px">Bernici Tech</a></span></h3>
-        <div class="when mono">2026</div>
+        <div class="when mono">AUG 2026 – PRESENT</div>
         <ul>
-          <li>Founded a small software studio building web platforms for the Libyan market; each product designed and built solo.</li>
+          <li>Founded a small software studio building web platforms for the Libyan market; each product designed and built solo (Next.js, PostgreSQL, SQLite); onboarded the first customer.</li>
           <li><strong>Vetrina</strong>: a personal shopping platform for ordering European brands unavailable locally (full write-up in projects below).</li>
           <li><strong>Restaurant platform</strong>: per-restaurant ordering, menu, and reservation sites; built for its first customer.</li>
           <li><strong>Delivery marketplace</strong> (in development): nationwide cash-first delivery app built around merchants' own drivers and handheld terminals.</li>
@@ -509,6 +570,30 @@
     <!-- PROJECTS -->
     <section id="projects">
       <h2 class="h2"><span class="slash">/</span> projects</h2>
+
+      <div class="featured">
+        <a href="https://shift-field.vercel.app" class="featured-image" aria-label="Field Shift live site preview">
+          <iframe src="https://shift-field.vercel.app" loading="lazy" title="Field Shift live preview"></iframe>
+        </a>
+        <div class="featured-body">
+          <div class="award mono">🏆 third place · NASA Space Apps Rome 2026</div>
+          <h3>Field Shift: NASA data into a planting decision.</h3>
+          <p>
+            An LLM-based AI product built for NASA Space Apps 2026. It turns 20 years of NASA Earth-observation data into a drought-smart planting recommendation for rain-fed farmers: a Python + FastAPI backend serves the decision as JSON, with a Gemini AI explanation and a deterministic fallback for when the model is offline. Live at <a href="https://shift-field.vercel.app" style="border-bottom:1px solid var(--text);padding-bottom:1px">shift-field.vercel.app</a>.
+          </p>
+          <div class="featured-tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">NASA Earth data</span>
+            <span class="tag">Gemini</span>
+            <span class="tag">PWA</span>
+          </div>
+          <div class="featured-links">
+            <a href="https://shift-field.vercel.app">Live →</a>
+            <a href="https://github.com/Esra-el/Field-shift-NASA">Code →</a>
+          </div>
+        </div>
+      </div>
 
       <div class="featured">
         <a href="https://esra-el.github.io/booklink-site/" class="featured-image" aria-label="BookLink live site preview">
@@ -536,29 +621,6 @@
       </div>
 
       <div class="featured">
-        <a href="https://shift-field.vercel.app" class="featured-image" aria-label="Field Shift live site preview">
-          <iframe src="https://shift-field.vercel.app" loading="lazy" title="Field Shift live preview"></iframe>
-        </a>
-        <div class="featured-body">
-          <h3>Field Shift: NASA data into a planting decision.</h3>
-          <p>
-            My NASA Space Apps 2026 project. It turns 20 years of NASA Earth-observation data into a drought-smart planting recommendation for rain-fed farmers: a Python + FastAPI backend serves the decision as JSON, with a Gemini AI explanation and a deterministic fallback for when the model is offline. Live at <a href="https://shift-field.vercel.app" style="border-bottom:1px solid var(--text);padding-bottom:1px">shift-field.vercel.app</a>.
-          </p>
-          <div class="featured-tags">
-            <span class="tag">Python</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">NASA Earth data</span>
-            <span class="tag">Gemini</span>
-            <span class="tag">PWA</span>
-          </div>
-          <div class="featured-links">
-            <a href="https://shift-field.vercel.app">Live →</a>
-            <a href="https://github.com/Esra-el/Field-shift-NASA">Code →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="featured">
         <div class="featured-body">
           <h3>Vetrina: European fashion, personally sourced.</h3>
           <p>
@@ -581,8 +643,18 @@
             <span class="card-links"><a href="https://github.com/Esra-el/odin-outlier-detection">⌥</a></span>
           </div>
           <h4>ODIN: Outlier Detection</h4>
-          <p>Machine-learning project: unsupervised anomaly detection on a k-nearest-neighbour graph (ODIN), applied to system-monitoring data. Experiments sweeping K, threshold, and distance metric.</p>
-          <div class="card-tech">Python · scikit-learn</div>
+          <p>Unsupervised anomaly detection on a k-nearest-neighbour graph (ODIN) over 19,906 rows of system-monitoring data. Experiments sweeping K, threshold, and distance metric; best run MCC 0.85, F1 0.88.</p>
+          <div class="card-tech">Python · scikit-learn · pandas</div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="card-folder">📁</span>
+            <span class="card-links"></span>
+          </div>
+          <h4>Adversarial Robustness of CNNs</h4>
+          <p>Fine-tuned MobileNetV2 on CIFAR-10, then attacked it: measured how accuracy holds up under adversarial perturbations to see where an image classifier breaks.</p>
+          <div class="card-tech">Python · TensorFlow · Keras</div>
         </div>
 
         <div class="card">
@@ -640,24 +712,40 @@
 
     <!-- ART -->
     <section id="art">
-      <h2 class="h2"><span class="slash">/</span> art <span class="right">oil on canvas</span></h2>
+      <h2 class="h2"><span class="slash">/</span> art <span class="right">oil on canvas · 4 works</span></h2>
       <p class="art-intro">
-        When I'm not writing code, I paint, mostly portraits and quiet still-life pieces in oil. A dramatic dark ground and chiaroscuro light are recurring themes.
+        When I'm not writing code, I paint in oil: portraits, studies and animals, often on a dark ground with dramatic light. Same habit as engineering, really: lots of small layers until the thing works. Click any piece to see it full size.
       </p>
       <div class="art-grid">
-        <div>
-          <div class="art-piece">
-            <img src="art/portrait.jpg" alt="Oil painting, study of Judith Beheading Holofernes">
-          </div>
-          <div class="art-caption"><span class="title">Judith Beheading Holofernes</span><span>study, oil on canvas</span></div>
-        </div>
-        <div>
-          <div class="art-piece">
-            <img src="art/koi.jpg" alt="Oil painting, two koi fish in yin-yang composition">
-          </div>
-          <div class="art-caption"><span class="title">koi, yin &amp; yang</span><span>oil on canvas</span></div>
-        </div>
+        <figure style="margin:0">
+          <button type="button" class="art-piece" data-title="Judith Beheading Holofernes" data-medium="study, oil on canvas">
+            <img src="art/portrait.jpg" alt="Oil painting, study of Judith Beheading Holofernes" loading="lazy">
+          </button>
+          <figcaption class="art-caption"><span class="title"><span class="idx">01</span>Judith Beheading Holofernes</span><span class="medium">study, oil on canvas</span></figcaption>
+        </figure>
+        <figure style="margin:0">
+          <button type="button" class="art-piece" data-title="koi, yin &amp; yang" data-medium="oil on canvas">
+            <img src="art/koi.jpg" alt="Oil painting, two koi fish in yin-yang composition" loading="lazy">
+          </button>
+          <figcaption class="art-caption"><span class="title"><span class="idx">02</span>koi, yin &amp; yang</span><span class="medium">oil on canvas</span></figcaption>
+        </figure>
+        <figure style="margin:0">
+          <button type="button" class="art-piece" data-title="two swans" data-medium="oil on canvas">
+            <img src="art/swans.jpg" alt="Oil painting, two white swans with red beaks bowing their heads toward each other" loading="lazy">
+          </button>
+          <figcaption class="art-caption"><span class="title"><span class="idx">03</span>two swans</span><span class="medium">oil on canvas</span></figcaption>
+        </figure>
+        <figure style="margin:0">
+          <button type="button" class="art-piece" data-title="fish in gold" data-medium="oil &amp; gold leaf on canvas">
+            <img src="art/bettas.jpg" alt="Oil painting, three pink and orange fish with flowing fins on a black ground scattered with gold leaf" loading="lazy">
+          </button>
+          <figcaption class="art-caption"><span class="title"><span class="idx">04</span>fish in gold</span><span class="medium">oil &amp; gold leaf on canvas</span></figcaption>
+        </figure>
       </div>
+      <dialog class="lightbox" id="lightbox" aria-label="Painting viewer">
+        <img>
+        <div class="lb-cap"><span><b class="lb-title"></b> · <span class="lb-medium"></span></span><button type="button" class="lb-close">close ✕</button></div>
+      </dialog>
     </section>
 
     <!-- SKILLS -->
@@ -665,10 +753,16 @@
       <h2 class="h2"><span class="slash">/</span> skills</h2>
       <div class="skills">
         <div class="skill-label">languages</div>
-        <div class="skill-value"><strong>Java 17</strong> · <strong>C</strong> · <strong>RISC-V Assembly</strong> · Python · SQL · HTML/CSS · JavaScript (basic) · TypeScript</div>
+        <div class="skill-value"><strong>Python</strong> · <strong>TypeScript</strong> · <strong>Java 17</strong> · <strong>SQL</strong> · <strong>C</strong> · JavaScript · HTML/CSS · RISC-V Assembly</div>
 
-        <div class="skill-label">frameworks</div>
-        <div class="skill-value"><strong>Spring Boot</strong> (REST, JPA, JWT) · <strong>NestJS</strong> · <strong>Next.js</strong> · <strong>React</strong> · <strong>React Native</strong> + Expo</div>
+        <div class="skill-label">frontend</div>
+        <div class="skill-value"><strong>Next.js</strong> · <strong>React</strong> · <strong>React Native</strong> + Expo · HTML/CSS</div>
+
+        <div class="skill-label">backend</div>
+        <div class="skill-value"><strong>Spring Boot</strong> (REST, JPA, JWT) · <strong>NestJS</strong> · <strong>FastAPI</strong> · Node.js · REST APIs</div>
+
+        <div class="skill-label">ai &amp; ml</div>
+        <div class="skill-value"><strong>Generative AI</strong> · <strong>LLM APIs</strong> (Gemini) · prompt engineering · <strong>scikit-learn</strong> · <strong>TensorFlow</strong> / Keras · pandas · NumPy · Matplotlib · Google Colab</div>
 
         <div class="skill-label">databases</div>
         <div class="skill-value"><strong>PostgreSQL</strong> · <strong>MySQL</strong> · SQLite: relational design, normalization, queries</div>
@@ -677,10 +771,10 @@
         <div class="skill-value">JPA / Hibernate · Prisma</div>
 
         <div class="skill-label">tools</div>
-        <div class="skill-value">Git (worktrees, pull requests, conflict resolution) · IntelliJ IDEA · VS Code · MySQL Workbench · pnpm</div>
+        <div class="skill-value">Git / GitHub (worktrees, pull requests, conflict resolution) · Linux · Vercel · IntelliJ IDEA · VS Code · MySQL Workbench · pnpm</div>
 
         <div class="skill-label">ai tools</div>
-        <div class="skill-value"><strong>Claude Code</strong> · <strong>ChatGPT</strong> · <strong>Gemini</strong></div>
+        <div class="skill-value"><strong>Claude</strong> · <strong>Claude Code</strong> · <strong>ChatGPT</strong> · <strong>Gemini</strong> · Higgsfield</div>
 
         <div class="skill-label">testing</div>
         <div class="skill-value">JUnit · Jest</div>
@@ -689,10 +783,10 @@
         <div class="skill-value">OOP · REST APIs · JWT · monorepo · multi-tenant SaaS · relational design · computer architecture</div>
 
         <div class="skill-label">coursework</div>
-        <div class="skill-value">Data Collection and Machine Learning (University of Florence)</div>
+        <div class="skill-value">Dependable and Cyber-Physical Machine Learning · Machine Learning for Software Analysis (University of Florence)</div>
 
         <div class="skill-label">spoken</div>
-        <div class="skill-value"><strong>English</strong> · <strong>Italian</strong> · <strong>Arabic</strong> (all fluent)</div>
+        <div class="skill-value"><strong>English</strong> (bilingual) · <strong>Italian</strong> (C1) · <strong>Arabic</strong> (native)</div>
       </div>
     </section>
 
@@ -883,6 +977,27 @@
           // clipboard not available — mailto: still fires
         }
       });
+    });
+  })();
+
+  // ── 5. Art lightbox: click a painting to view it full size ────
+  (function() {
+    const lb = document.getElementById('lightbox');
+    if (!lb || typeof lb.showModal !== 'function') return;
+    const img = lb.querySelector('img');
+    document.querySelectorAll('.art-piece').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const thumb = btn.querySelector('img');
+        img.src = thumb.src;
+        img.alt = thumb.alt;
+        lb.querySelector('.lb-title').textContent = btn.dataset.title;
+        lb.querySelector('.lb-medium').textContent = btn.dataset.medium;
+        lb.showModal();
+      });
+    });
+    // Close on backdrop click or the close button only, so tapping/zooming the painting doesn't dismiss it
+    lb.addEventListener('click', e => {
+      if (e.target === lb || e.target.closest('.lb-close')) lb.close();
     });
   })();
 

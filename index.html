@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Esra Elareibi · Full-Stack Software Engineer & Artist</title>
-<meta name="description" content="Esra Elareibi, full-stack software engineer and final-year Computer Science student in Florence, working across backend, web and applied AI. Third place at NASA Space Apps Rome 2026. Founder of Bernici Tech. Oil painter.">
+<title>Esra Elareibi · AI Engineer & Artist</title>
+<meta name="description" content="Esra Elareibi, final-year Computer Science student in Florence focused on applied AI: generative AI, LLMs, machine learning and data. Third place at NASA Space Apps Rome 2026 with Field Shift, an LLM-based AI product. Oil painter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -304,6 +304,12 @@
     padding-bottom: 1px;
   }
 
+  .proj-group {
+    font-size: 13px; color: var(--muted);
+    letter-spacing: 0.4px;
+    margin: 8px 0 18px 0;
+  }
+  .cards.two { grid-template-columns: repeat(2, 1fr); margin-bottom: 56px; }
   .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -456,7 +462,7 @@
     .hero-text h1 { font-size: 36px; }
     .about-grid { grid-template-columns: 1fr; gap: 36px; }
     .about-photo { width: 100%; max-width: 320px; height: 429px; margin: 0 auto; }
-    .cards { grid-template-columns: 1fr; }
+    .cards, .cards.two { grid-template-columns: 1fr; }
     .art-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
     .contact-grid { grid-template-columns: 1fr; }
     .skills { grid-template-columns: 1fr; gap: 4px; }
@@ -499,9 +505,9 @@
       </div>
       <div class="hero-text">
         <h1 id="glitch-h1">hi, <span class="you" id="glitch-name">esra</span> here.</h1>
-        <div class="role">// full-stack software engineer · ai &amp; data<span class="cursor" aria-hidden="true"></span></div>
+        <div class="role">// ai engineer · llms, machine learning &amp; data<span class="cursor" aria-hidden="true"></span></div>
         <p>
-          Final-year Computer Science student at the University of Florence and <strong>42 Firenze</strong>. I build end-to-end: databases, REST APIs, web frontends, and LLM-powered features on top. <strong>Third place at NASA Space Apps Rome 2026</strong>, 2026 software-engineering intern at <strong>Chequo</strong>, and founder of <strong>Bernici Tech</strong>. I ship code by day and paint with oils at night.
+          Final-year Computer Science student at the University of Florence, focused on applied AI: <strong>generative AI, LLMs, machine learning and data</strong>. <strong>Third place at NASA Space Apps Rome 2026</strong> with Field Shift, an LLM-based AI product. I build and evaluate ML models in Python, and I'm full-stack enough to ship the product around them. I code by day and paint with oils at night.
         </p>
         <a href="mailto:esra.elareibi@yahoo.com?subject=Hi%20Esra" class="cta">✉&nbsp; Say hi!</a>
       </div>
@@ -516,19 +522,18 @@
             I'm a final-year Computer Science student at the University of Florence (<strong>UNIFI</strong>) and a student at <strong>42 Firenze</strong> (peer-to-peer, project-based, and self-paced). From March to August 2026 I was a software-engineering intern at <a href="https://chequo.com" style="color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:1px">Chequo</a>, a cloud-native SaaS POS for European restaurants.
           </p>
           <p>
-            I love building end-to-end: specs, reviews, testing, and the merges that bring other people's work into mine. That's how I shipped at Chequo, and how I build my own products at <strong>Bernici Tech</strong>, where I'm most drawn to fashion and retail commerce. I built a personal shopping platform for ordering European brands that aren't sold locally &mdash; automated catalog imports, a pricing engine, and a secure 2FA admin back-office. I'm experienced in AI-assisted development, building real products with tools like Claude Code, and just as comfortable working without them.
+            My focus is <strong>applied AI</strong>. I build LLM features (Gemini API, prompt engineering) and train and evaluate machine-learning models in Python: unsupervised anomaly detection with scikit-learn, and CNN robustness under adversarial attacks with TensorFlow. My NASA Space Apps project, Field Shift, turns satellite data into an LLM-explained recommendation and took third place in Rome.
           </p>
           <p>
-            On the AI side, I build LLM features (Gemini API, prompt engineering) and train and evaluate machine-learning models in Python: anomaly detection with scikit-learn, and CNN robustness under adversarial attacks with TensorFlow.
+            I also build end-to-end, so the models don't stay in a notebook: databases, REST APIs and web frontends. That's how I shipped at Chequo and how I build my own products at <strong>Bernici Tech</strong>. I use AI tools like Claude Code daily to build software and content, and I'm just as comfortable working without them.
           </p>
           <p>Here are some technologies I've been working with:</p>
           <div class="tech-list">
-            <span>TypeScript</span><span>Python</span>
-            <span>Next.js / React</span><span>FastAPI</span>
-            <span>NestJS</span><span>Spring Boot</span>
-            <span>Prisma</span><span>PostgreSQL</span>
-            <span>React Native</span><span>MySQL</span>
-            <span>scikit-learn</span><span>TensorFlow</span>
+            <span>Python</span><span>Gemini API / LLMs</span>
+            <span>scikit-learn</span><span>TensorFlow / Keras</span>
+            <span>pandas / NumPy</span><span>FastAPI</span>
+            <span>SQL / PostgreSQL</span><span>TypeScript</span>
+            <span>Next.js / React</span><span>NestJS</span>
           </div>
           <p>
             Outside of code, I paint, mostly portraits and studies in oil. I sketch UI in Figma and read more about computer architecture than I probably need to.
@@ -571,6 +576,8 @@
     <section id="projects">
       <h2 class="h2"><span class="slash">/</span> projects</h2>
 
+      <div class="proj-group mono">// ai &amp; machine learning</div>
+
       <div class="featured">
         <a href="https://shift-field.vercel.app" class="featured-image" aria-label="Field Shift live site preview">
           <iframe src="https://shift-field.vercel.app" loading="lazy" title="Field Shift live preview"></iframe>
@@ -594,6 +601,32 @@
           </div>
         </div>
       </div>
+
+      <div class="cards two">
+
+        <div class="card">
+          <div class="card-top">
+            <span class="card-folder">📁</span>
+            <span class="card-links"><a href="https://github.com/Esra-el/odin-outlier-detection">⌥</a></span>
+          </div>
+          <h4>ODIN: Outlier Detection</h4>
+          <p>Unsupervised anomaly detection on a k-nearest-neighbour graph (ODIN) over 19,906 rows of system-monitoring data. Experiments sweeping K, threshold, and distance metric; best run MCC 0.85, F1 0.88.</p>
+          <div class="card-tech">Python · scikit-learn · pandas</div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="card-folder">📁</span>
+            <span class="card-links"></span>
+          </div>
+          <h4>Adversarial Robustness of CNNs</h4>
+          <p>Fine-tuned MobileNetV2 on CIFAR-10, then attacked it: measured how accuracy holds up under adversarial perturbations to see where an image classifier breaks.</p>
+          <div class="card-tech">Python · TensorFlow · Keras</div>
+        </div>
+
+      </div>
+
+      <div class="proj-group mono">// full-stack &amp; systems</div>
 
       <div class="featured">
         <a href="https://esra-el.github.io/booklink-site/" class="featured-image" aria-label="BookLink live site preview">
@@ -637,25 +670,6 @@
 
       <div class="cards">
 
-        <div class="card">
-          <div class="card-top">
-            <span class="card-folder">📁</span>
-            <span class="card-links"><a href="https://github.com/Esra-el/odin-outlier-detection">⌥</a></span>
-          </div>
-          <h4>ODIN: Outlier Detection</h4>
-          <p>Unsupervised anomaly detection on a k-nearest-neighbour graph (ODIN) over 19,906 rows of system-monitoring data. Experiments sweeping K, threshold, and distance metric; best run MCC 0.85, F1 0.88.</p>
-          <div class="card-tech">Python · scikit-learn · pandas</div>
-        </div>
-
-        <div class="card">
-          <div class="card-top">
-            <span class="card-folder">📁</span>
-            <span class="card-links"></span>
-          </div>
-          <h4>Adversarial Robustness of CNNs</h4>
-          <p>Fine-tuned MobileNetV2 on CIFAR-10, then attacked it: measured how accuracy holds up under adversarial perturbations to see where an image classifier breaks.</p>
-          <div class="card-tech">Python · TensorFlow · Keras</div>
-        </div>
 
         <div class="card">
           <div class="card-top">
@@ -752,35 +766,32 @@
     <section id="skills">
       <h2 class="h2"><span class="slash">/</span> skills</h2>
       <div class="skills">
-        <div class="skill-label">languages</div>
-        <div class="skill-value"><strong>Python</strong> · <strong>TypeScript</strong> · <strong>Java 17</strong> · <strong>SQL</strong> · <strong>C</strong> · JavaScript · HTML/CSS · RISC-V Assembly</div>
-
-        <div class="skill-label">frontend</div>
-        <div class="skill-value"><strong>Next.js</strong> · <strong>React</strong> · <strong>React Native</strong> + Expo · HTML/CSS</div>
-
-        <div class="skill-label">backend</div>
-        <div class="skill-value"><strong>Spring Boot</strong> (REST, JPA, JWT) · <strong>NestJS</strong> · <strong>FastAPI</strong> · Node.js · REST APIs</div>
-
         <div class="skill-label">ai &amp; ml</div>
-        <div class="skill-value"><strong>Generative AI</strong> · <strong>LLM APIs</strong> (Gemini) · prompt engineering · <strong>scikit-learn</strong> · <strong>TensorFlow</strong> / Keras · pandas · NumPy · Matplotlib · Google Colab</div>
+        <div class="skill-value"><strong>Generative AI</strong> · <strong>LLM APIs</strong> (Gemini) · <strong>prompt engineering</strong> · <strong>scikit-learn</strong> · <strong>TensorFlow</strong> / Keras · pandas · NumPy · Matplotlib · Google Colab</div>
 
-        <div class="skill-label">databases</div>
-        <div class="skill-value"><strong>PostgreSQL</strong> · <strong>MySQL</strong> · SQLite: relational design, normalization, queries</div>
-
-        <div class="skill-label">orms</div>
-        <div class="skill-value">JPA / Hibernate · Prisma</div>
-
-        <div class="skill-label">tools</div>
-        <div class="skill-value">Git / GitHub (worktrees, pull requests, conflict resolution) · Linux · Vercel · IntelliJ IDEA · VS Code · MySQL Workbench · pnpm</div>
+        <div class="skill-label">areas</div>
+        <div class="skill-value">Machine learning · deep learning · neural networks · anomaly detection · model evaluation · data analysis · data visualization · AI automation · AI-assisted development</div>
 
         <div class="skill-label">ai tools</div>
         <div class="skill-value"><strong>Claude</strong> · <strong>Claude Code</strong> · <strong>ChatGPT</strong> · <strong>Gemini</strong> · Higgsfield</div>
 
+        <div class="skill-label">languages</div>
+        <div class="skill-value"><strong>Python</strong> · <strong>SQL</strong> · <strong>TypeScript</strong> · <strong>Java</strong> · JavaScript · C · RISC-V Assembly</div>
+
+        <div class="skill-label">data &amp; databases</div>
+        <div class="skill-value"><strong>PostgreSQL</strong> · <strong>MySQL</strong> · SQLite · relational design and normalization · Prisma · JPA / Hibernate</div>
+
+        <div class="skill-label">backend</div>
+        <div class="skill-value"><strong>FastAPI</strong> · <strong>Spring Boot</strong> (REST, JPA, JWT) · <strong>NestJS</strong> · Node.js · REST APIs</div>
+
+        <div class="skill-label">frontend</div>
+        <div class="skill-value">Next.js · React · React Native + Expo · HTML/CSS</div>
+
+        <div class="skill-label">tools</div>
+        <div class="skill-value">Git / GitHub · Linux · Vercel · VS Code · IntelliJ IDEA</div>
+
         <div class="skill-label">testing</div>
         <div class="skill-value">JUnit · Jest</div>
-
-        <div class="skill-label">concepts</div>
-        <div class="skill-value">OOP · REST APIs · JWT · monorepo · multi-tenant SaaS · relational design · computer architecture</div>
 
         <div class="skill-label">coursework</div>
         <div class="skill-value">Dependable and Cyber-Physical Machine Learning · Machine Learning for Software Analysis (University of Florence)</div>
@@ -819,7 +830,7 @@
       <h2 class="h2"><span class="slash">/</span> contact</h2>
       <div class="contact-grid">
         <div>
-          <p>I'm looking for a backend, full-stack, or AI engineering role (internship or junior) — I'm especially drawn to fashion and retail e-commerce, and to building the digital storefront and client experience behind a brand. If you're hiring, want to chat about code, or have an idea worth building, say hi.</p>
+          <p>I'm looking for an AI, machine-learning or data role (internship or junior): building with LLMs, training and evaluating models, and shipping them into real products. If you're hiring, want to talk AI, or have an idea worth building, say hi.</p>
           <p style="color:var(--muted);font-size:13px;margin-top:20px">Florence, Italy</p>
         </div>
         <div class="contact-actions">

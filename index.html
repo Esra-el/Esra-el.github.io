@@ -287,6 +287,10 @@
     margin-bottom: 12px;
   }
   .featured-body p { margin: 0 0 14px 0; color: var(--text-soft); }
+  .featured-body p strong { color: var(--text); font-weight: 600; }
+  .featured-image.still { height: auto; cursor: zoom-in; }
+  .featured-image.still::after { content: "PGD · original → perturbation → adversarial · click to enlarge ↗"; }
+  .featured-image.still img { display: block; width: 100%; height: auto; }
   .featured-tags { display: flex; gap: 8px; flex-wrap: wrap; }
   .tag {
     font-family: "JetBrains Mono", monospace;
@@ -309,7 +313,6 @@
     letter-spacing: 0.4px;
     margin: 8px 0 18px 0;
   }
-  .cards.two { grid-template-columns: repeat(2, 1fr); margin-bottom: 56px; }
   .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -462,7 +465,8 @@
     .hero-text h1 { font-size: 36px; }
     .about-grid { grid-template-columns: 1fr; gap: 36px; }
     .about-photo { width: 100%; max-width: 320px; height: 429px; margin: 0 auto; }
-    .cards, .cards.two { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .featured-image.still::after { display: none; }
     .art-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
     .contact-grid { grid-template-columns: 1fr; }
     .skills { grid-template-columns: 1fr; gap: 4px; }
@@ -602,31 +606,50 @@
         </div>
       </div>
 
-      <div class="cards two">
-
-        <div class="card">
-          <div class="card-top">
-            <span class="card-folder">📁</span>
-            <span class="card-links"><a href="https://github.com/Esra-el/odin-outlier-detection">⌥</a></span>
+      <div class="featured">
+        <a href="projects/mobilenetv2-pgd.jpg" target="_blank" rel="noopener" class="featured-image still" aria-label="Open the PGD adversarial examples figure">
+          <img src="projects/mobilenetv2-pgd.jpg" alt="Six CIFAR-10 images (frog, horse, truck, bird, automobile, truck), the amplified PGD perturbation for each, and the adversarial versions, which look unchanged but are misclassified as deer, deer, automobile, deer, bird and automobile" loading="lazy">
+        </a>
+        <div class="featured-body">
+          <div class="award mono">group project · University of Florence · Dec 2026</div>
+          <h3>Adversarial Robustness of CNNs: 91.4% accurate, and fooled by changes too small to see.</h3>
+          <p>
+            We studied how robust pre-trained convolutional neural networks are to adversarial attacks on CIFAR-10; my group worked on <strong>MobileNetV2</strong>. We fine-tuned an ImageNet-pretrained MobileNetV2 with transfer learning (ten one-change experiments, best was unfreezing the last 60 layers) to <strong>91.4% test accuracy</strong>, then attacked it. A white-box <strong>PGD</strong> attack that changes each pixel by just 1/255 dropped accuracy to 16.5%, and to 0% at 8/255. A black-box <strong>Square</strong> attack that never sees the model's weights reached 0.5% with 1,000 queries, while random noise of the same size did almost nothing (92.5%).
+          </p>
+          <p>
+            My part was the attack analysis: why direction matters more than amount, how attacks get stronger with more steps or queries, and how the attacked images fall into the same class pairs the model already confuses (cat→dog, car→truck, ship→airplane, deer→horse).
+          </p>
+          <div class="featured-tags">
+            <span class="tag">Python</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Keras</span>
+            <span class="tag">transfer learning</span>
+            <span class="tag">PGD / FGSM</span>
+            <span class="tag">Square attack</span>
+            <span class="tag">CIFAR-10</span>
           </div>
-          <h4>ODIN: Outlier Detection</h4>
-          <p>Unsupervised anomaly detection on a k-nearest-neighbour graph (ODIN) over 19,906 rows of system-monitoring data. Experiments sweeping K, threshold, and distance metric; best run MCC 0.85, F1 0.88.</p>
-          <div class="card-tech">Python · scikit-learn · pandas</div>
         </div>
-
-        <div class="card">
-          <div class="card-top">
-            <span class="card-folder">📁</span>
-            <span class="card-links"></span>
-          </div>
-          <h4>Adversarial Robustness of CNNs</h4>
-          <p>Fine-tuned MobileNetV2 on CIFAR-10, then attacked it: measured how accuracy holds up under adversarial perturbations to see where an image classifier breaks.</p>
-          <div class="card-tech">Python · TensorFlow · Keras</div>
-        </div>
-
       </div>
 
-      <div class="proj-group mono">// full-stack &amp; systems</div>
+      <div class="featured">
+        <div class="featured-body">
+          <h3>ODIN: Outlier Detection on monitoring data.</h3>
+          <p>
+            Unsupervised anomaly detection on a k-nearest-neighbour graph (ODIN) over 19,906 rows of system-monitoring data. Experiments sweeping K, threshold, and distance metric; best run <strong>MCC 0.85, F1 0.88</strong>.
+          </p>
+          <div class="featured-tags">
+            <span class="tag">Python</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">pandas</span>
+            <span class="tag">anomaly detection</span>
+          </div>
+          <div class="featured-links">
+            <a href="https://github.com/Esra-el/odin-outlier-detection">Code →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-group mono" style="margin-top:56px">// full-stack &amp; systems</div>
 
       <div class="featured">
         <a href="https://esra-el.github.io/booklink-site/" class="featured-image" aria-label="BookLink live site preview">
